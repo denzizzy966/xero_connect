@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 01:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "erp_account",
+  "cb",
+  "xero_account",
+  "xero_code",
+  "xero_account_name",
+  "source",
+  "score"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "erp_account",
+   "fieldtype": "Link",
+   "label": "Akun ERPNext",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "xero_account",
+   "fieldtype": "Link",
+   "label": "Akun Xero",
+   "options": "Xero Account",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "xero_code",
+   "fieldtype": "Data",
+   "label": "Kode Xero",
+   "fetch_from": "xero_account.code",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "xero_account_name",
+   "fieldtype": "Data",
+   "label": "Nama Akun Xero",
+   "fetch_from": "xero_account.account_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Sumber",
+   "options": "Manual\nAuto",
+   "default": "Manual",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "label": "Skor Kecocokan",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 01:00:00",
+ "modified_by": "Administrator",
+ "module": "Xero Connect",
+ "name": "Xero Account Map",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Xero Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

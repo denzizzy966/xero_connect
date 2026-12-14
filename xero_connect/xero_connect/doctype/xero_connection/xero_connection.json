@@ -1,0 +1,407 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-12-14 02:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "company",
+  "enabled",
+  "sandbox_mode",
+  "cb_main",
+  "connection_status",
+  "connected_at",
+  "connected_by",
+  "sb_app",
+  "client_id",
+  "client_secret",
+  "scopes",
+  "cb_app",
+  "redirect_uri",
+  "connect_btn",
+  "disconnect_btn",
+  "access_token",
+  "refresh_token",
+  "token_expires_at",
+  "sb_org",
+  "tenant_id",
+  "tenant_name",
+  "choose_tenant_btn",
+  "cb_org",
+  "short_code",
+  "base_currency",
+  "sb_pay",
+  "payment_owner",
+  "cb_pay",
+  "payment_bank_account",
+  "submit_xero_payments",
+  "sb_hook",
+  "webhook_enabled",
+  "webhook_key",
+  "webhook_url",
+  "cb_hook",
+  "webhook_last_at",
+  "webhook_last_status",
+  "webhook_test_btn",
+  "sb_def",
+  "default_sales_account",
+  "default_purchase_account",
+  "default_bank_account",
+  "rounding_account",
+  "cb_def",
+  "tracking_category",
+  "create_tracking_options"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "label": "Koneksi"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Satu organisasi Xero untuk satu Company."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Aktif",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Matikan untuk menghentikan sinkron Company ini saja."
+  },
+  {
+   "fieldname": "sandbox_mode",
+   "fieldtype": "Check",
+   "label": "Mode Sandbox (Xero palsu untuk uji)",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Panggilan API dijawab Xero tiruan di server ini — tidak ada data keluar. Matikan setelah Client ID/Secret asli diisi."
+  },
+  {
+   "fieldname": "cb_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Data",
+   "label": "Status Koneksi",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "Tidak terhubung"
+  },
+  {
+   "fieldname": "connected_at",
+   "fieldtype": "Datetime",
+   "label": "Terhubung Sejak",
+   "read_only": 1
+  },
+  {
+   "fieldname": "connected_by",
+   "fieldtype": "Link",
+   "label": "Dihubungkan Oleh",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_app",
+   "fieldtype": "Section Break",
+   "label": "Xero App (API)",
+   "description": "Buat app di developer.xero.com → My Apps → New app (Web app). Satu app boleh dipakai beberapa Company, atau satu app per Company."
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID",
+   "depends_on": "eval:!doc.sandbox_mode",
+   "mandatory_depends_on": "eval:!doc.sandbox_mode && doc.enabled"
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "Client Secret",
+   "depends_on": "eval:!doc.sandbox_mode",
+   "mandatory_depends_on": "eval:!doc.sandbox_mode && doc.enabled"
+  },
+  {
+   "fieldname": "scopes",
+   "fieldtype": "Small Text",
+   "label": "Scopes",
+   "default": "openid profile email offline_access accounting.settings accounting.contacts accounting.invoices accounting.payments accounting.banktransactions accounting.manualjournals accounting.reports.read",
+   "depends_on": "eval:!doc.sandbox_mode",
+   "description": "App Xero lama (sebelum Maret 2026) memakai accounting.transactions menggantikan invoices/payments/banktransactions/manualjournals."
+  },
+  {
+   "fieldname": "cb_app",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "redirect_uri",
+   "fieldtype": "Data",
+   "label": "Redirect URI",
+   "read_only": 1,
+   "description": "Salin ke app Xero → Configuration → Redirect URIs."
+  },
+  {
+   "fieldname": "connect_btn",
+   "fieldtype": "Button",
+   "label": "Hubungkan ke Xero"
+  },
+  {
+   "fieldname": "disconnect_btn",
+   "fieldtype": "Button",
+   "label": "Putuskan Koneksi",
+   "depends_on": "eval:doc.connected_at"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Access Token",
+   "hidden": 1,
+   "no_copy": 1,
+   "length": 4000
+  },
+  {
+   "fieldname": "refresh_token",
+   "fieldtype": "Password",
+   "label": "Refresh Token",
+   "hidden": 1,
+   "no_copy": 1,
+   "length": 1000
+  },
+  {
+   "fieldname": "token_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Token Kedaluwarsa",
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_org",
+   "fieldtype": "Section Break",
+   "label": "Organisasi Xero"
+  },
+  {
+   "fieldname": "tenant_id",
+   "fieldtype": "Data",
+   "label": "Tenant ID Xero",
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tenant_name",
+   "fieldtype": "Data",
+   "label": "Nama Organisasi Xero",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "choose_tenant_btn",
+   "fieldtype": "Button",
+   "label": "Pilih Organisasi Xero",
+   "depends_on": "eval:doc.connected_at"
+  },
+  {
+   "fieldname": "cb_org",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "short_code",
+   "fieldtype": "Data",
+   "label": "Short Code",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "base_currency",
+   "fieldtype": "Data",
+   "label": "Mata Uang Dasar",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_pay",
+   "fieldtype": "Section Break",
+   "label": "Pembayaran",
+   "description": "Pilih satu sistem pencatat pembayaran agar invoice tidak terbayar dua kali."
+  },
+  {
+   "fieldname": "payment_owner",
+   "fieldtype": "Select",
+   "label": "Pembayaran dicatat di",
+   "options": "ERPNext\nXero",
+   "default": "ERPNext",
+   "in_list_view": 1,
+   "description": "<b>ERPNext</b> (default): Payment Entry dibuat di ERPNext lalu dikirim ke Xero; pembayaran yang dicatat di Xero hanya memperbarui status.<br><b>Xero</b>: pembayaran direkonsiliasi di Xero (bank feed); Payment Entry ERPNext dibuat otomatis dari Xero (webhook / tarik status) dan Payment Entry ERPNext tidak dikirim ke Xero."
+  },
+  {
+   "fieldname": "cb_pay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_bank_account",
+   "fieldtype": "Link",
+   "label": "Akun Kas/Bank ERPNext Cadangan",
+   "options": "Account",
+   "depends_on": "eval:doc.payment_owner=='Xero'",
+   "description": "Dipakai bila akun bank Xero pada pembayaran belum dipetakan balik ke akun ERPNext (Xero COA Mapping)."
+  },
+  {
+   "fieldname": "submit_xero_payments",
+   "fieldtype": "Check",
+   "label": "Submit Payment Entry dari Xero Otomatis",
+   "default": "1",
+   "depends_on": "eval:doc.payment_owner=='Xero'",
+   "description": "Mati = Payment Entry dibuat sebagai Draft untuk diperiksa Finance."
+  },
+  {
+   "fieldname": "sb_hook",
+   "fieldtype": "Section Break",
+   "label": "Webhook (Xero → ERPNext)",
+   "collapsible": 1,
+   "description": "Xero memberi tahu ERPNext saat invoice/bill/kontak berubah di Xero (mis. dibayar lewat bank feed) → status di ERPNext langsung diperbarui tanpa menunggu jadwal."
+  },
+  {
+   "fieldname": "webhook_enabled",
+   "fieldtype": "Check",
+   "label": "Terima Webhook"
+  },
+  {
+   "fieldname": "webhook_key",
+   "fieldtype": "Password",
+   "label": "Webhook Key",
+   "depends_on": "webhook_enabled",
+   "description": "developer.xero.com → app Anda → Webhooks → Webhook key. Dipakai memverifikasi tanda tangan x-xero-signature."
+  },
+  {
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "label": "Delivery URL",
+   "read_only": 1,
+   "depends_on": "webhook_enabled",
+   "description": "Isi di Xero → Webhooks → Delivery URL, centang event Invoices (dan Contacts), lalu Save → Xero mengirim 'Intent to receive'."
+  },
+  {
+   "fieldname": "cb_hook",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "webhook_last_at",
+   "fieldtype": "Datetime",
+   "label": "Webhook Terakhir Diterima",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "webhook_last_status",
+   "fieldtype": "Small Text",
+   "label": "Hasil Terakhir",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "webhook_test_btn",
+   "fieldtype": "Button",
+   "label": "Kirim Event Uji",
+   "depends_on": "eval:doc.webhook_enabled && doc.sandbox_mode",
+   "description": "Sandbox: tandai satu invoice lunas di Xero palsu lalu kirim webhook bertanda tangan ke ERPNext."
+  },
+  {
+   "fieldname": "sb_def",
+   "fieldtype": "Section Break",
+   "label": "Akun Default & Cost Center",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "default_sales_account",
+   "fieldtype": "Data",
+   "label": "Akun Penjualan Default (kode Xero)",
+   "default": "200",
+   "description": "Dipakai bila akun ERPNext belum dipetakan dan 'Pakai akun default' di Xero Settings hidup."
+  },
+  {
+   "fieldname": "default_purchase_account",
+   "fieldtype": "Data",
+   "label": "Akun Pembelian Default (kode Xero)",
+   "default": "429"
+  },
+  {
+   "fieldname": "default_bank_account",
+   "fieldtype": "Data",
+   "label": "Akun Bank Default (kode Xero)",
+   "default": "090"
+  },
+  {
+   "fieldname": "rounding_account",
+   "fieldtype": "Data",
+   "label": "Akun Pembulatan (kode Xero)",
+   "default": "860"
+  },
+  {
+   "fieldname": "cb_def",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tracking_category",
+   "fieldtype": "Data",
+   "label": "Tracking Category untuk Cost Center",
+   "default": "Cost Center",
+   "description": "Nama Tracking Category di Xero yang menampung Cost Center ERPNext (Xero maks. 2 kategori aktif)."
+  },
+  {
+   "fieldname": "create_tracking_options",
+   "fieldtype": "Check",
+   "label": "Buat Opsi Tracking Otomatis",
+   "default": "1",
+   "description": "Cost Center yang belum ada di Xero dibuat sebagai opsi baru saat mapping/sinkron."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 03:40:00",
+ "modified_by": "Administrator",
+ "module": "Xero Connect",
+ "name": "Xero Connection",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "Xero Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "company",
+ "description": "Koneksi API Xero per Company: kredensial OAuth, organisasi Xero, webhook, akun default."
+}

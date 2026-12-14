@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 01:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "cost_center",
+  "cb",
+  "tracking_option",
+  "category_name",
+  "option_name",
+  "source",
+  "score"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center ERPNext",
+   "options": "Cost Center",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tracking_option",
+   "fieldtype": "Link",
+   "label": "Opsi Tracking Xero",
+   "options": "Xero Tracking Option",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category_name",
+   "fieldtype": "Data",
+   "label": "Tracking Category",
+   "fetch_from": "tracking_option.category_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "option_name",
+   "fieldtype": "Data",
+   "label": "Opsi",
+   "fetch_from": "tracking_option.option_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Sumber",
+   "options": "Manual\nAuto\nDibuat di Xero",
+   "default": "Manual",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "label": "Skor Kecocokan",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 01:30:00",
+ "modified_by": "Administrator",
+ "module": "Xero Connect",
+ "name": "Xero Cost Center Map",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Xero Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "description": "Cost Center ERPNext → opsi Tracking Category Xero."
+}

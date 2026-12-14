@@ -1,0 +1,16 @@
+# Secrets
+**/.env
+*.pem
+*.key
+frappe_api_keys*.csv
+
+# Python / Frappe
+__pycache__/
+*.pyc
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.claude/
+.remember/

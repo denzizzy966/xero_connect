@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 01:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "reference_name",
+  "company",
+  "posting_date",
+  "party",
+  "cb",
+  "status",
+  "xero_type",
+  "xero_id",
+  "xero_number",
+  "xero_status",
+  "sb_amt",
+  "currency",
+  "total",
+  "cb2",
+  "amount_due",
+  "amount_paid",
+  "sb_sync",
+  "last_synced_at",
+  "attempts",
+  "payload_hash",
+  "cb3",
+  "last_error",
+  "xero_refs"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Tipe Dokumen",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Dokumen",
+   "options": "reference_doctype",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Tanggal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Data",
+   "label": "Party"
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status Sinkron",
+   "options": "Pending\nSynced\nError\nSkipped\nVoided",
+   "default": "Pending",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "xero_type",
+   "fieldtype": "Data",
+   "label": "Objek Xero",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "xero_id",
+   "fieldtype": "Data",
+   "label": "Xero ID"
+  },
+  {
+   "fieldname": "xero_number",
+   "fieldtype": "Data",
+   "label": "Nomor di Xero"
+  },
+  {
+   "fieldname": "xero_status",
+   "fieldtype": "Data",
+   "label": "Status di Xero",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sb_amt",
+   "fieldtype": "Section Break",
+   "label": "Nilai"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Mata Uang",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount_due",
+   "fieldtype": "Currency",
+   "label": "Sisa Tagihan di Xero",
+   "options": "currency"
+  },
+  {
+   "fieldname": "amount_paid",
+   "fieldtype": "Currency",
+   "label": "Terbayar di Xero",
+   "options": "currency"
+  },
+  {
+   "fieldname": "sb_sync",
+   "fieldtype": "Section Break",
+   "label": "Sinkron"
+  },
+  {
+   "fieldname": "last_synced_at",
+   "fieldtype": "Datetime",
+   "label": "Terakhir Sinkron"
+  },
+  {
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "label": "Percobaan"
+  },
+  {
+   "fieldname": "payload_hash",
+   "fieldtype": "Data",
+   "label": "Hash Payload",
+   "hidden": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Error Terakhir"
+  },
+  {
+   "fieldname": "xero_refs",
+   "fieldtype": "Code",
+   "label": "Objek Xero Terkait (JSON)",
+   "options": "JSON"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 01:00:00",
+ "modified_by": "Administrator",
+ "module": "Xero Connect",
+ "name": "Xero Sync Record",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Xero Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "reference_name",
+ "show_title_field_in_link": 0
+}

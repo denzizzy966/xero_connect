@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 01:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "trigger",
+  "status",
+  "user",
+  "started_at",
+  "finished_at",
+  "cb",
+  "company",
+  "modules",
+  "from_date",
+  "to_date",
+  "accounts",
+  "force",
+  "sb_res",
+  "total",
+  "ok",
+  "errors",
+  "skipped",
+  "cb2",
+  "message",
+  "details"
+ ],
+ "fields": [
+  {
+   "fieldname": "trigger",
+   "fieldtype": "Select",
+   "label": "Pemicu",
+   "options": "Manual\nCron\nResync\nSubmit\nCancel\nDemo",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Running\nDone\nDone with errors\nFailed",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Oleh",
+   "options": "User"
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Mulai",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "finished_at",
+   "fieldtype": "Datetime",
+   "label": "Selesai"
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "modules",
+   "fieldtype": "Data",
+   "label": "Modul"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Dari Tanggal"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Sampai Tanggal"
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Small Text",
+   "label": "COA Khusus"
+  },
+  {
+   "fieldname": "force",
+   "fieldtype": "Check",
+   "label": "Paksa Kirim Ulang"
+  },
+  {
+   "fieldname": "sb_res",
+   "fieldtype": "Section Break",
+   "label": "Hasil"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Int",
+   "label": "Dokumen",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ok",
+   "fieldtype": "Int",
+   "label": "Sukses",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "errors",
+   "fieldtype": "Int",
+   "label": "Gagal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "skipped",
+   "fieldtype": "Int",
+   "label": "Dilewati"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Ringkasan"
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Code",
+   "label": "Detail per Dokumen (JSON)",
+   "options": "JSON"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 01:00:00",
+ "modified_by": "Administrator",
+ "module": "Xero Connect",
+ "name": "Xero Sync Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Xero Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:XSL-{#####}"
+}

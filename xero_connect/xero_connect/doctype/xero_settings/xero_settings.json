@@ -1,0 +1,269 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 01:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_conn",
+  "enabled",
+  "cb_conn",
+  "connections_html",
+  "add_connection_btn",
+  "sb_sched",
+  "auto_sync",
+  "sync_cron",
+  "next_runs_html",
+  "sync_on_submit",
+  "cb_sched",
+  "last_run",
+  "last_run_status",
+  "sync_now_btn",
+  "sb_mod",
+  "sync_sales_invoice",
+  "sync_purchase_invoice",
+  "sync_payment_entry",
+  "sync_journal_entry",
+  "cb_mod",
+  "sync_from_date",
+  "invoice_status",
+  "journal_status",
+  "tax_mode",
+  "use_default_accounts",
+  "send_cost_center",
+  "strict_cost_center",
+  "sb_tools",
+  "pull_masters_btn",
+  "automap_btn",
+  "pull_tracking_btn",
+  "cb_tools",
+  "pull_status_btn",
+  "dashboard_btn"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_conn",
+   "fieldtype": "Section Break",
+   "label": "Umum",
+   "description": "Kredensial API Xero diatur per Company di Xero Connection. Pengaturan di halaman ini berlaku untuk semua Company."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Aktif",
+   "default": "0",
+   "description": "Saklar utama: matikan untuk menghentikan semua sinkron (otomatis, saat submit, dan webhook)."
+  },
+  {
+   "fieldname": "cb_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "connections_html",
+   "fieldtype": "HTML",
+   "label": "Koneksi"
+  },
+  {
+   "fieldname": "add_connection_btn",
+   "fieldtype": "Button",
+   "label": "Tambah Koneksi Xero"
+  },
+  {
+   "fieldname": "sb_sched",
+   "fieldtype": "Section Break",
+   "label": "Jadwal Sinkron"
+  },
+  {
+   "fieldname": "auto_sync",
+   "fieldtype": "Check",
+   "label": "Sinkron Otomatis (cron)",
+   "default": "0"
+  },
+  {
+   "fieldname": "sync_cron",
+   "fieldtype": "Data",
+   "label": "Ekspresi Cron",
+   "default": "*/30 * * * *",
+   "description": "Format cron 5 kolom (menit jam tanggal bulan hari). Contoh: */30 * * * * = tiap 30 menit; 0 */2 * * * = tiap 2 jam; 0 22 * * * = tiap hari 22:00."
+  },
+  {
+   "fieldname": "next_runs_html",
+   "fieldtype": "HTML",
+   "label": "Jadwal Berikutnya"
+  },
+  {
+   "fieldname": "sync_on_submit",
+   "fieldtype": "Check",
+   "label": "Kirim ke Xero Saat Dokumen Di-submit",
+   "default": "0"
+  },
+  {
+   "fieldname": "cb_sched",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Datetime",
+   "label": "Terakhir Jalan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_status",
+   "fieldtype": "Small Text",
+   "label": "Hasil Terakhir",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_now_btn",
+   "fieldtype": "Button",
+   "label": "Sinkron Sekarang"
+  },
+  {
+   "fieldname": "sb_mod",
+   "fieldtype": "Section Break",
+   "label": "Modul"
+  },
+  {
+   "fieldname": "sync_sales_invoice",
+   "fieldtype": "Check",
+   "label": "Penjualan (Sales Invoice → Invoice)",
+   "default": "1"
+  },
+  {
+   "fieldname": "sync_purchase_invoice",
+   "fieldtype": "Check",
+   "label": "Pembelian (Purchase Invoice → Bill)",
+   "default": "1"
+  },
+  {
+   "fieldname": "sync_payment_entry",
+   "fieldtype": "Check",
+   "label": "Pembayaran (Payment Entry → Payment)",
+   "default": "1"
+  },
+  {
+   "fieldname": "sync_journal_entry",
+   "fieldtype": "Check",
+   "label": "Jurnal (Journal Entry → Manual Journal)",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_mod",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sync_from_date",
+   "fieldtype": "Date",
+   "label": "Sinkron Dokumen Mulai Tanggal",
+   "description": "Dokumen dengan posting date sebelum tanggal ini tidak dikirim otomatis."
+  },
+  {
+   "fieldname": "invoice_status",
+   "fieldtype": "Select",
+   "label": "Status Invoice/Bill di Xero",
+   "options": "AUTHORISED\nDRAFT",
+   "default": "AUTHORISED",
+   "description": "AUTHORISED (disetujui) dibutuhkan agar pembayaran bisa dikirim."
+  },
+  {
+   "fieldname": "journal_status",
+   "fieldtype": "Select",
+   "label": "Status Manual Journal di Xero",
+   "options": "POSTED\nDRAFT",
+   "default": "POSTED"
+  },
+  {
+   "fieldname": "tax_mode",
+   "fieldtype": "Select",
+   "label": "Mode Pajak",
+   "options": "Baris pajak terpisah",
+   "default": "Baris pajak terpisah",
+   "description": "Setiap baris pajak ERPNext menjadi baris Xero sendiri (akun dari mapping COA, TaxType NONE). PPh dipotong → baris negatif."
+  },
+  {
+   "fieldname": "use_default_accounts",
+   "fieldtype": "Check",
+   "label": "Pakai Akun Default Bila COA Belum Dipetakan",
+   "default": "0",
+   "description": "Mati = dokumen dengan akun belum dipetakan gagal (lebih aman). Hidup = pakai akun default penjualan/pembelian tenant."
+  },
+  {
+   "fieldname": "send_cost_center",
+   "fieldtype": "Check",
+   "label": "Kirim Cost Center sebagai Tracking Category",
+   "default": "1",
+   "description": "Setiap baris invoice/bill/jurnal membawa Cost Center ERPNext sebagai opsi Tracking Category Xero (lihat Xero COA Mapping → tab Cost Center)."
+  },
+  {
+   "fieldname": "strict_cost_center",
+   "fieldtype": "Check",
+   "label": "Cost Center Wajib Dipetakan",
+   "default": "0",
+   "depends_on": "send_cost_center",
+   "description": "Hidup = dokumen gagal bila Cost Center belum punya opsi Xero. Mati = baris dikirim tanpa tracking."
+  },
+  {
+   "fieldname": "sb_tools",
+   "fieldtype": "Section Break",
+   "label": "Alat"
+  },
+  {
+   "fieldname": "pull_masters_btn",
+   "fieldtype": "Button",
+   "label": "Tarik COA & Kontak dari Xero"
+  },
+  {
+   "fieldname": "automap_btn",
+   "fieldtype": "Button",
+   "label": "Peta COA Otomatis"
+  },
+  {
+   "fieldname": "pull_tracking_btn",
+   "fieldtype": "Button",
+   "label": "Tarik & Peta Cost Center (Tracking)"
+  },
+  {
+   "fieldname": "cb_tools",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pull_status_btn",
+   "fieldtype": "Button",
+   "label": "Tarik Status AR/AP dari Xero"
+  },
+  {
+   "fieldname": "dashboard_btn",
+   "fieldtype": "Button",
+   "label": "Buka Dashboard"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 02:30:00",
+ "modified_by": "Administrator",
+ "module": "Xero Connect",
+ "name": "Xero Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Xero Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1,
+ "track_changes": 1
+}
